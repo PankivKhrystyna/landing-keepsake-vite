@@ -2,7 +2,7 @@ section#works.section.works
   .container
     .section-heading.works__head
       h2 Our awesome works
-      .works-filter(aria-label='Filter portfolio')
+      .works-filter(role='group', aria-label='Filter portfolio')
         each category, i in categories
           input(
             type='radio',

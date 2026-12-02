@@ -12,28 +12,28 @@
   letter-spacing: 1px;
   text-transform: uppercase;
   transition: 0.2s;
-}
 
-.btn--primary {
-  background: var(--color-accent);
-  color: var(--color-white);
-}
+  &--primary {
+    background: var(--color-accent);
+    color: var(--color-white);
 
-.btn--primary:hover {
-  background: var(--color-accent-hover);
-}
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
 
-.btn--secondary {
-  border-color: var(--color-border);
-  background: var(--color-white);
-  color: var(--color-text-dark);
-}
+  &--secondary {
+    border-color: var(--color-border);
+    background: var(--color-white);
+    color: var(--color-text-dark);
 
-.btn--secondary:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
 
-.btn:focus-visible {
-  @include focus-ring(var(--color-text-dark));
+  &:focus-visible {
+    @include focus-ring(var(--color-text-dark));
+  }
 }

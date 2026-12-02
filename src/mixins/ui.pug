@@ -30,9 +30,26 @@ mixin icon(name)
         span +
 
 mixin picture(name, alt, eager = false, folder = 'work')
-  - const loadingMode = eager ? 'eager' : 'lazy';
-  - const priorityMode = eager ? 'high' : 'auto';
+  - const sets = { work: { widths: [180, 358], width: 358, height: 282, sizes: '(min-width: 1280px) 350px, (min-width: 768px) 45vw, 100vw' }, journal: { widths: [100, 150], width: 150, height: 150, sizes: '(min-width: 768px) 150px, 96px' } };
+  - const cfg = sets[folder];
+  - const base = `/src/assets/images/${folder}/${name}`;
+  - const srcset = (ext) => cfg.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+  - const largest = cfg.widths[cfg.widths.length - 1];
 
+  picture
+    source(type='image/avif', srcset=srcset('avif'), sizes=cfg.sizes)
+    source(type='image/webp', srcset=srcset('webp'), sizes=cfg.sizes)
+    img(
+      src=`${base}-${largest}.jpg`,
+      srcset=srcset('jpg'),
+      sizes=cfg.sizes,
+      alt=alt,
+      width=cfg.width,
+      height=cfg.height,
+      decoding='async',
+      loading=eager ? 'eager' : 'lazy',
+      fetchpriority=eager ? 'high' : null
+    )
   img(
     src=`/src/assets/images/${folder}/${name}.webp`,
     alt=alt,
