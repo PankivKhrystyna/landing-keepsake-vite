@@ -1,5 +1,122 @@
 @use '../abstracts' as *;
 
+.site-footer {
+  margin-top: var(--section-gap);
+  padding-top: 48px;
+  background: var(--color-footer);
+  color: var(--color-muted);
+
+  h2 {
+    margin-bottom: 12px;
+    color: var(--color-white);
+    font-size: 13px;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.footer-top {
+  display: flex;
+  padding-bottom: 32px;
+  flex-direction: column;
+  gap: 32px;
+
+  @include mq(md) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.socials {
+  display: flex;
+  gap: 8px;
+
+  a {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-white);
+    font: 400 11px/1 var(--font-heading);
+
+    &:hover {
+      background: var(--color-accent);
+    }
+  }
+}
+
+.footer-links {
+  display: flex;
+  order: 2;
+  gap: 40px;
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  a:hover {
+    color: var(--color-white);
+  }
+
+  @include mq(md) {
+    order: 0;
+  }
+}
+
+.subscribe {
+  max-width: 440px;
+
+  &__row {
+    display: flex;
+    margin-top: 12px;
+    flex-direction: column;
+    gap: 10px;
+
+    input {
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid transparent;
+      background: var(--color-text-dark);
+      color: var(--color-white);
+      font: inherit;
+
+      &:focus {
+        border-color: var(--color-teal);
+        outline: 0;
+      }
+
+      @include mq(md) {
+        flex: 1;
+      }
+    }
+
+    @include mq(md) {
+      flex-direction: row;
+      gap: 0;
+    }
+  }
+
+  &__agree {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  &__success {
+    margin-top: 12px;
+    color: var(--color-teal);
+  }
+
+  @include mq(md) {
+    width: min(360px, 45%);
+  }
+}
+
 .footer-bottom {
   display: flex;
   padding: 20px 0 24px;
@@ -12,26 +129,5 @@
   @include mq(md) {
     flex-direction: row;
     justify-content: space-between;
-  }
-}
-
-.socials {
-  display: flex;
-  gap: 8px;
-}
-
-.site-footer .socials a {
-  display: flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--color-teal);
-  color: var(--color-white);
-  font: 400 11px/1 var(--font-heading);
-
-  &:hover {
-    background: var(--color-accent);
   }
 }
